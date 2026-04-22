@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://detalleOfertaDeVentaListView.title"
+      focusComponent="detalleOfertaDeVentasDataGrid" xmlns:groupg="http://jmix.io/schema/groupgrid/ui">
+    <data>
+        <collection id="detalleOfertaDeVentasDc"
+                    class="com.company.groupgridsample.entity.DetalleOfertaDeVenta">
+            <fetchPlan extends="_base">
+                <property name="ofertaDeVenta" fetchPlan="_base"/>
+                <property name="ofertaVentaOrganizacion" fetchPlan="_base"/>
+                <property name="tipoOferta" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="detalleOfertaDeVentasDl">
+                <query>
+                    <![CDATA[select e from DetalleOfertaDeVenta e
+                    where e.ofertaDeVenta = :ofertaDeVenta
+                    and e.ofertaVentaOrganizacion = :ofertaVentaOrganizacion]]>
+                </query>
+            </loader>
+        </collection>
+        <collection id="ofertaDeVentaDc" class="com.company.groupgridsample.entity.OfertaDeVenta">
+            <fetchPlan extends="_base"/>
+            <loader id="ofertaDeVentaDl" readOnly="true">
+                <query>
+                    <![CDATA[select o from OfertaDeVenta o order by o.createdDate]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="false"/>
+        <urlQueryParameters>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+        <settings auto="true"/>
+    </facets>
+    <layout>
+        <hbox width="100%" boxSizing="CONTENT_BOX">
+            <dataGrid id="ofertaDeVentaGrid" width="60em" maxHeight="14em" dataContainer="ofertaDeVentaDc">
+                <columns>
+                    <column property="descripcion" autoWidth="true" resizable="true"/>
+                    <column property="fechaInicio" autoWidth="true" resizable="true"/>
+                    <column property="fechaFin" autoWidth="true" resizable="true"/>
+                    <column property="fechaEntrega" autoWidth="true" resizable="true"/>
+                    <column property="fechaCierre" autoWidth="true" resizable="true"/>
+                </columns>
+            </dataGrid>
+            <dataGrid id="grupoCentrosGrid" width="30em" maxHeight="14em" metaClass="OfertaVentaOrganizacion">
+                <columns>
+                    <column property="grupoCentros.descripcion" autoWidth="true"/>
+                    <column property="ivaIncluido" autoWidth="true"/>
+                </columns>
+            </dataGrid>
+        </hbox>
+        <vbox width="100%" padding="false" spacing="false">
+            <hbox id="buttonsPanel" classNames="buttons-panel" alignItems="CENTER"
+                  justifyContent="BETWEEN" width="100%">
+                <hbox alignItems="CENTER" spacing="true">
+                    <gridColumnVisibility dataGrid="detalleOfertaDeVentasDataGrid" icon="COG" themeNames="icon"/>
+                </hbox>
+                <hbox alignItems="CENTER" spacing="true">
+                    <simplePagination id="pagination" dataLoader="detalleOfertaDeVentasDl" itemsPerPageVisible="true"
+                                      itemsPerPageItems="100, 500, 1000, 1500, 2000" itemsPerPageDefaultValue="2000"/>
+                </hbox>
+            </hbox>
+        </vbox>
+        <groupg:groupDataGrid id="detalleOfertaDeVentasDataGrid"
+                              dataContainer="detalleOfertaDeVentasDc"
+                              minHeight="20em"
+                              width="100%" columnReorderingAllowed="true" selectionMode="MULTI">
+            <groupg:groupBy>
+                <groupg:columnRef key="nombreGestorDeCuenta"/>
+            </groupg:groupBy>
+            <groupg:columns>
+                <groupg:groupColumn header="Gestor" key="nombreGestorDeCuentaHeader" resizable="true"/>
+                <groupg:column property="nombreGestorDeCuenta" autoWidth="true" resizable="true"/>
+                <groupg:column property="codigoArticulo" autoWidth="true" resizable="true"/>
+                <groupg:column property="descripcion" resizable="true"/>
+                <groupg:column property="conjunto" autoWidth="true" resizable="true"/>
+                <groupg:column property="codigoOferta" autoWidth="true" resizable="true"/>
+                <groupg:column property="tipoOferta" autoWidth="true" resizable="true"/>
+                <groupg:column property="precioBase" autoWidth="true" resizable="true"/>
+                <groupg:column property="precioBaseConIva" autoWidth="true" resizable="true"/>
+                <groupg:column property="precioOfertaSimple" autoWidth="true" resizable="true"/>
+                <groupg:column property="precioOfertaCompleja" autoWidth="true" resizable="true"/>
+                <groupg:column property="precioUnitarioOfSimple" autoWidth="true" resizable="true"/>
+                <groupg:column property="precioUnitarioOfCompleja" autoWidth="true" resizable="true"/>
+                <groupg:column property="equivalenciaOfertaCompleja" autoWidth="true" resizable="true"/>
+                <groupg:column property="equivalenciaOfertaSimple" autoWidth="true" resizable="true"/>
+                <groupg:column property="porcentajeOferta" autoWidth="true" resizable="true"/>
+                <groupg:column property="unidadesOferta" autoWidth="true" resizable="true"/>
+                <groupg:column property="cartel" autoWidth="true" resizable="true"/>
+                <groupg:column property="cabecera" autoWidth="true" resizable="true"/>
+                <groupg:column property="precioOfertaSimpleConIva"/>
+                <groupg:column property="precioOfertaComplejaConIva"/>
+                <groupg:column property="precioUnitarioOfSimpleConIva"/>
+                <groupg:column property="precioUnitarioOfComplejaConIva"/>
+                <groupg:column property="observaciones"/>
+            </groupg:columns>
+        </groupg:groupDataGrid>
+    </layout>
+</view>

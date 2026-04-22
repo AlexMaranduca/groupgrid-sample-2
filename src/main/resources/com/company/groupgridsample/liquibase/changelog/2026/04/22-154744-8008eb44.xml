@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="groupgrid-sample">
+        <createTable tableName="DETALLE_OFERTA_DE_VENTA">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_DETALLE_OFERTA_DE_VENTA"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+            <column name="OFERTA_DE_VENTA_ID" type="UUID"/>
+            <column name="OFERTA_VENTA_ORGANIZACION_ID" type="UUID"/>
+            <column name="CODIGO_ARTICULO" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DESCRIPCION" type="VARCHAR(255)"/>
+            <column name="PRECIO_BASE" type="DECIMAL(11, 2)"/>
+            <column name="PRECIO_BASE_CON_IVA" type="DECIMAL(11, 2)"/>
+            <column name="PRECIO_OFERTA_SIMPLE" type="DECIMAL(11, 2)"/>
+            <column name="PRECIO_OFERTA_SIMPLE_CON_IVA" type="DECIMAL(11, 2)"/>
+            <column name="PRECIO_OFERTA_COMPLEJA" type="DECIMAL(11, 2)"/>
+            <column name="PRECIO_OFERTA_COMPLEJA_CON_IVA" type="DECIMAL(11, 2)"/>
+            <column name="TIPO_OFERTA_ID" type="UUID"/>
+            <column name="PORCENTAJE_OFERTA" type="DECIMAL(11, 2)"/>
+            <column name="UNIDADES_OFERTA" type="DECIMAL(11, 2)"/>
+            <column name="CONJUNTO" type="VARCHAR(255)"/>
+            <column name="CODIGO_OFERTA" type="VARCHAR(255)"/>
+            <column name="OBSERVACIONES" type="CLOB"/>
+            <column name="CARTEL" type="BOOLEAN"/>
+            <column name="CABECERA" type="BOOLEAN"/>
+            <column name="NOMBRE_GESTOR_DE_CUENTA" type="VARCHAR(255)"/>
+            <column name="PRECIO_UNITARIO_OF_SIMPLE" type="DECIMAL(11, 2)"/>
+            <column name="PRECIO_UNITARIO_OF_SIMPLE_CON_IVA" type="DECIMAL(11, 2)"/>
+            <column name="PRECIO_UNITARIO_OF_COMPLEJA" type="DECIMAL(11, 2)"/>
+            <column name="PRECIO_UNITARIO_OF_COMPLEJA_CON_IVA" type="DECIMAL(11, 2)"/>
+            <column name="EQUIVALENCIA_OFERTA_SIMPLE" type="DECIMAL(11, 2)"/>
+            <column name="EQUIVALENCIA_OFERTA_COMPLEJA" type="DECIMAL(11, 2)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="2" author="groupgrid-sample">
+        <createTable tableName="DET_OF_VENTA_TIPO_PUBLI">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_DET_OF_VENTA_TIPO_PUBLI"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+            <column name="ACTIVA" type="BOOLEAN"/>
+            <column name="ANUNCIADO_DESDE" type="DATE"/>
+            <column name="ANUNCIADO_HASTA" type="DATE"/>
+            <column name="OFERTA_VENTA_TIPO_PUBLICIDAD_ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DETALLE_OFERTA_DE_VENTA_ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="3" author="groupgrid-sample">
+        <createTable tableName="GRUPO_CENTRO_VENTA">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_GRUPO_CENTRO_VENTA"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+            <column name="CODIGO" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DESCRIPCION" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="4" author="groupgrid-sample">
+        <createTable tableName="OFERTA_DE_VENTA">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_OFERTA_DE_VENTA"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+            <column name="DESCRIPCION" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="FECHA_INICIO" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="FECHA_FIN" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="FECHA_ENTREGA" type="DATE"/>
+            <column name="FECHA_CIERRE" type="DATE"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="5" author="groupgrid-sample">
+        <createTable tableName="OFERTA_VENTA_ORGANIZACION">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_OFERTA_VENTA_ORGANIZACION"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+            <column name="GRUPO_CENTROS_ID" type="UUID"/>
+            <column name="IVA_INCLUIDO" type="BOOLEAN"/>
+            <column name="OFERTA_DE_VENTA_ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="6" author="groupgrid-sample">
+        <createTable tableName="OFERTA_VENTA_TIPO_PUBLICIDAD">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_OFERTA_VENTA_TIPO_PUBLICIDAD"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+            <column name="TIPO_PUBLICIDAD_ID" type="UUID"/>
+            <column name="OFERTA_DE_VENTA_ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="7" author="groupgrid-sample">
+        <createTable tableName="TIPO_OFERTA">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_TIPO_OFERTA"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+            <column name="DESCRIPCION" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="8" author="groupgrid-sample">
+        <createTable tableName="TIPO_PUBLICIDAD">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_TIPO_PUBLICIDAD"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+            <column name="DESCRIPCION" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="9" author="groupgrid-sample">
+        <createIndex indexName="IDX_DETALLE_OFERTA_DE_VENTA_OFERTA_DE_VENTA" tableName="DETALLE_OFERTA_DE_VENTA">
+            <column name="OFERTA_DE_VENTA_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="OFERTA_DE_VENTA_ID" baseTableName="DETALLE_OFERTA_DE_VENTA"
+                                 constraintName="FK_DETALLE_OFERTA_DE_VENTA_ON_OFERTA_DE_VENTA"
+                                 referencedColumnNames="ID" referencedTableName="OFERTA_DE_VENTA"/>
+    </changeSet>
+    <changeSet id="10" author="groupgrid-sample">
+        <createIndex indexName="IDX_DETALLE_OFERTA_DE_VENTA_OFERTA_VENTA_ORGANIZACION"
+                     tableName="DETALLE_OFERTA_DE_VENTA">
+            <column name="OFERTA_VENTA_ORGANIZACION_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="OFERTA_VENTA_ORGANIZACION_ID" baseTableName="DETALLE_OFERTA_DE_VENTA"
+                                 constraintName="FK_DETALLE_OFERTA_DE_VENTA_ON_OFERTA_VENTA_ORGANIZACION"
+                                 referencedColumnNames="ID" referencedTableName="OFERTA_VENTA_ORGANIZACION"/>
+    </changeSet>
+    <changeSet id="11" author="groupgrid-sample">
+        <createIndex indexName="IDX_DETALLE_OFERTA_DE_VENTA_TIPO_OFERTA" tableName="DETALLE_OFERTA_DE_VENTA">
+            <column name="TIPO_OFERTA_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="TIPO_OFERTA_ID" baseTableName="DETALLE_OFERTA_DE_VENTA"
+                                 constraintName="FK_DETALLE_OFERTA_DE_VENTA_ON_TIPO_OFERTA" referencedColumnNames="ID"
+                                 referencedTableName="TIPO_OFERTA"/>
+    </changeSet>
+    <changeSet id="12" author="groupgrid-sample">
+        <createIndex indexName="IDX_DET_OF_VENTA_TIPO_PUBLI_DETALLE_OFERTA_DE_VENTA"
+                     tableName="DET_OF_VENTA_TIPO_PUBLI">
+            <column name="DETALLE_OFERTA_DE_VENTA_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="DETALLE_OFERTA_DE_VENTA_ID" baseTableName="DET_OF_VENTA_TIPO_PUBLI"
+                                 constraintName="FK_DET_OF_VENTA_TIPO_PUBLI_ON_DETALLE_OFERTA_DE_VENTA"
+                                 onDelete="CASCADE" referencedColumnNames="ID"
+                                 referencedTableName="DETALLE_OFERTA_DE_VENTA"/>
+    </changeSet>
+    <changeSet id="13" author="groupgrid-sample">
+        <createIndex indexName="IDX_DET_OF_VENTA_TIPO_PUBLI_OFERTA_VENTA_TIPO_PUBLICIDAD"
+                     tableName="DET_OF_VENTA_TIPO_PUBLI">
+            <column name="OFERTA_VENTA_TIPO_PUBLICIDAD_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="OFERTA_VENTA_TIPO_PUBLICIDAD_ID"
+                                 baseTableName="DET_OF_VENTA_TIPO_PUBLI"
+                                 constraintName="FK_DET_OF_VENTA_TIPO_PUBLI_ON_OFERTA_VENTA_TIPO_PUBLICIDAD"
+                                 onDelete="CASCADE" referencedColumnNames="ID"
+                                 referencedTableName="OFERTA_VENTA_TIPO_PUBLICIDAD"/>
+    </changeSet>
+    <changeSet id="14" author="groupgrid-sample">
+        <createIndex indexName="IDX_OFERTA_VENTA_ORGANIZACION_OFERTA_DE_VENTA" tableName="OFERTA_VENTA_ORGANIZACION">
+            <column name="OFERTA_DE_VENTA_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="OFERTA_DE_VENTA_ID" baseTableName="OFERTA_VENTA_ORGANIZACION"
+                                 constraintName="FK_OFERTA_VENTA_ORGANIZACION_ON_OFERTA_DE_VENTA" onDelete="CASCADE"
+                                 referencedColumnNames="ID" referencedTableName="OFERTA_DE_VENTA"/>
+    </changeSet>
+    <changeSet id="15" author="groupgrid-sample">
+        <createIndex indexName="IDX_OFERTA_VENTA_TIPO_PUBLICIDAD_OFERTA_DE_VENTA"
+                     tableName="OFERTA_VENTA_TIPO_PUBLICIDAD">
+            <column name="OFERTA_DE_VENTA_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="OFERTA_DE_VENTA_ID" baseTableName="OFERTA_VENTA_TIPO_PUBLICIDAD"
+                                 constraintName="FK_OFERTA_VENTA_TIPO_PUBLICIDAD_ON_OFERTA_DE_VENTA" onDelete="CASCADE"
+                                 referencedColumnNames="ID" referencedTableName="OFERTA_DE_VENTA"/>
+    </changeSet>
+    <changeSet id="16" author="groupgrid-sample">
+        <createIndex indexName="IDX_OFERTA_VENTA_TIPO_PUBLICIDAD_TIPO_PUBLICIDAD"
+                     tableName="OFERTA_VENTA_TIPO_PUBLICIDAD">
+            <column name="TIPO_PUBLICIDAD_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="TIPO_PUBLICIDAD_ID" baseTableName="OFERTA_VENTA_TIPO_PUBLICIDAD"
+                                 constraintName="FK_OFERTA_VENTA_TIPO_PUBLICIDAD_ON_TIPO_PUBLICIDAD" onDelete="SET NULL"
+                                 referencedColumnNames="ID" referencedTableName="TIPO_PUBLICIDAD"/>
+    </changeSet>
+    <changeSet id="17" author="groupgrid-sample">
+        <addForeignKeyConstraint baseColumnNames="GRUPO_CENTROS_ID" baseTableName="OFERTA_VENTA_ORGANIZACION"
+                                 constraintName="FK_OFERTA_VENTA_ORGANIZACION_ON_GRUPO_CENTROS"
+                                 referencedColumnNames="ID" referencedTableName="GRUPO_CENTRO_VENTA"/>
+    </changeSet>
+</databaseChangeLog>
